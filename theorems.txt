@@ -1,0 +1,262 @@
+Planar.restrict_adj.{u_1} {W : Type u_1} {G : SimpleGraph W} {s : Set W} {a b : W} :
+  (Planar.restrict G s).Adj a b ↔ G.Adj a b ∧ a ∈ s ∧ b ∈ s
+Planar.restrict_le.{u_1} {W : Type u_1} (G : SimpleGraph W) (s : Set W) : Planar.restrict G s ≤ G
+Planar.RIn.refl.{u_1} {W : Type u_1} {G : SimpleGraph W} {s : Set W} (a : W) : Planar.RIn G s a a
+Planar.RIn.trans.{u_1} {W : Type u_1} {G : SimpleGraph W} {s : Set W} {a b c : W} (h₁ : Planar.RIn G s a b)
+  (h₂ : Planar.RIn G s b c) : Planar.RIn G s a c
+Planar.RIn.single.{u_1} {W : Type u_1} {G : SimpleGraph W} {s : Set W} {a b : W} (h : G.Adj a b) (ha : a ∈ s)
+  (hb : b ∈ s) : Planar.RIn G s a b
+Planar.RIn.tail.{u_1} {W : Type u_1} {G : SimpleGraph W} {s : Set W} {a b c : W} (h₁ : Planar.RIn G s a b)
+  (h : G.Adj b c) (hb : b ∈ s) (hc : c ∈ s) : Planar.RIn G s a c
+Planar.RIn.head.{u_1} {W : Type u_1} {G : SimpleGraph W} {s : Set W} {a b c : W} (h : G.Adj a b) (ha : a ∈ s)
+  (hb : b ∈ s) (h₁ : Planar.RIn G s b c) : Planar.RIn G s a c
+Planar.RIn.symm.{u_1} {W : Type u_1} {G : SimpleGraph W} {s : Set W} {a b : W} (h : Planar.RIn G s a b) :
+  Planar.RIn G s b a
+Planar.RIn.mono.{u_1} {W : Type u_1} {G G' : SimpleGraph W} {s t : Set W} {a b : W} (h : Planar.RIn G s a b)
+  (hG : G ≤ G') (hs : s ⊆ t) : Planar.RIn G' t a b
+Planar.RIn.mono_set.{u_1} {W : Type u_1} {G : SimpleGraph W} {s t : Set W} {a b : W} (h : Planar.RIn G s a b)
+  (hs : s ⊆ t) : Planar.RIn G t a b
+Planar.RIn.mono_graph.{u_1} {W : Type u_1} {G G' : SimpleGraph W} {s : Set W} {a b : W} (h : Planar.RIn G s a b)
+  (hG : G ≤ G') : Planar.RIn G' s a b
+Planar.RIn.mem.{u_1} {W : Type u_1} {G : SimpleGraph W} {s : Set W} {a b : W} (h : Planar.RIn G s a b) (ha : a ∈ s) :
+  b ∈ s
+Planar.RIn.map.{u_1, u_2} {W : Type u_1} {G : SimpleGraph W} {s : Set W} {a b : W} {W' : Type u_2} {G' : SimpleGraph W'}
+  {t : Set W'} (f : W → W') (hf : ∀ (x y : W), G.Adj x y → x ∈ s → y ∈ s → Planar.RIn G' t (f x) (f y))
+  (h : Planar.RIn G s a b) : Planar.RIn G' t (f a) (f b)
+Planar.RIn.exit.{u_1} {W : Type u_1} {G : SimpleGraph W} {s : Set W} {a b : W} {P : Set W} (h : Planar.RIn G s a b)
+  (haP : a ∈ P) (hbP : b ∉ P) : ∃ p q, Planar.RIn G (s ∩ P) a p ∧ p ∈ s ∧ p ∈ P ∧ q ∈ s ∧ q ∉ P ∧ G.Adj p q
+Planar.RIn.avoid.{u_1} {W : Type u_1} {G : SimpleGraph W} {s : Set W} {a b : W} (h : Planar.RIn G s a b) {t : W}
+  (ht : ¬Planar.RIn G s a t) : Planar.RIn G (s \ {t}) a b
+Planar.RIn.adj_of_pair.{u_1} {W : Type u_1} {G : SimpleGraph W} {a b : W} (h : Planar.RIn G {a, b} a b) (hab : a ≠ b) :
+  G.Adj a b
+Planar.connSet_iff_induce_connected.{u_1} {W : Type u_1} (G : SimpleGraph W) (s : Set W) :
+  Planar.ConnSet G s ↔ SimpleGraph.Connected (SimpleGraph.induce s G)
+Planar.ConnSet.mono.{u_1} {W : Type u_1} {G G' : SimpleGraph W} {s : Set W} (h : Planar.ConnSet G s) (hG : G ≤ G') :
+  Planar.ConnSet G' s
+Planar.connSet_singleton.{u_1} {W : Type u_1} (G : SimpleGraph W) (a : W) : Planar.ConnSet G {a}
+Planar.ConnSet.insert_adj.{u_1} {W : Type u_1} {G : SimpleGraph W} {s : Set W} (h : Planar.ConnSet G s) {a b : W}
+  (hb : b ∈ s) (hab : G.Adj a b) : Planar.ConnSet G (insert a s)
+Planar.connSet_reach.{u_1} {W : Type u_1} (G : SimpleGraph W) (s : Set W) {a : W} (ha : a ∈ s) :
+  Planar.ConnSet G {x | x ∈ s ∧ Planar.RIn G s a x}
+Planar.addPairSetoid_of_rel.{u_1} {α : Type u_1} {s : Setoid α} {x y a b : α} (h : s a b) :
+  (Planar.addPairSetoid s x y) a b
+Planar.addPairSetoid_pair.{u_1} {α : Type u_1} (s : Setoid α) (x y : α) : (Planar.addPairSetoid s x y) x y
+Planar.numClasses_congr.{u_1} {α : Type u_1} {s t : Setoid α} (h : ∀ (a b : α), s a b ↔ t a b) :
+  Planar.numClasses s = Planar.numClasses t
+Planar.numClasses_le_of_le.{u_1} {α : Type u_1} [Finite α] {s t : Setoid α} (h : ∀ (a b : α), s a b → t a b) :
+  Planar.numClasses t ≤ Planar.numClasses s
+Planar.numClasses_le_card.{u_1} {α : Type u_1} [Finite α] (s : Setoid α) : Planar.numClasses s ≤ Nat.card α
+Planar.numClasses_congr_equiv.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Setoid α} {t : Setoid β} (e : α ≃ β)
+  (h : ∀ (a b : α), s a b ↔ t (e a) (e b)) : Planar.numClasses s = Planar.numClasses t
+Planar.numClasses_le_addPair_succ.{u_1} {α : Type u_1} [Finite α] (s : Setoid α) (x y : α) :
+  Planar.numClasses s ≤ Planar.numClasses (Planar.addPairSetoid s x y) + 1
+Planar.numClasses_addPair_of_not.{u_1} {α : Type u_1} [Finite α] {s : Setoid α} {x y : α} (hxy : ¬s x y) :
+  Planar.numClasses s = Planar.numClasses (Planar.addPairSetoid s x y) + 1
+Planar.mul_numClasses_le.{u_1} {α : Type u_1} [Finite α] (s : Setoid α) (k : ℕ)
+  (hk : ∀ (a : α), k ≤ Nat.card { b // s a b }) : k * Planar.numClasses s ≤ Nat.card α
+Planar.numClasses_eq_restrict.{u_1} {α : Type u_1} (s : Setoid α) (p : α → Prop) (t : Setoid (Subtype p))
+  (ht : ∀ (a b : Subtype p), t a b ↔ s ↑a ↑b) (hout : ∀ (a b : α), ¬p a → s a b → a = b) [Finite α] :
+  Planar.numClasses s = Planar.numClasses t + Nat.card { x // ¬p x }
+Planar.sameCycle_of_step.{u_1} {α : Type u_1} (s : Setoid α) {π : Equiv.Perm α} (h : ∀ (z : α), s z (π z)) {a b : α}
+  (hab : Equiv.Perm.SameCycle π a b) : s a b
+Planar.sameCycle_le_addPair_mulSwap.{u_1} {α : Type u_1} [DecidableEq α] (π : Equiv.Perm α) (x y : α) {a b : α}
+  (h : Equiv.Perm.SameCycle π a b) : (Planar.addPairSetoid (Equiv.Perm.SameCycle.setoid (π * Equiv.swap x y)) x y) a b
+Planar.sameCycle_of_sameCycle_mulSwap.{u_1} {α : Type u_1} [DecidableEq α] {π : Equiv.Perm α} {x y : α}
+  (hxy : Equiv.Perm.SameCycle π x y) {a b : α} (h : Equiv.Perm.SameCycle (π * Equiv.swap x y) a b) :
+  Equiv.Perm.SameCycle π a b
+Planar.mulSwap_mulSwap.{u_1} {α : Type u_1} [DecidableEq α] (π : Equiv.Perm α) (x y : α) :
+  π * Equiv.swap x y * Equiv.swap x y = π
+Planar.pow_mulSwap_apply.{u_1} {α : Type u_1} [DecidableEq α] (π : Equiv.Perm α) (x y : α) (m : ℕ)
+  (hm : ∀ (i : ℕ), 0 < i → i < m → (π ^ i) x ≠ x ∧ (π ^ i) x ≠ y) (j : ℕ) :
+  0 < j → j ≤ m → ((π * Equiv.swap x y) ^ j) y = (π ^ j) x
+Planar.sameCycle_mulSwap_of_not.{u_1} {α : Type u_1} [DecidableEq α] [Finite α] {π : Equiv.Perm α} {x y : α}
+  (h : ¬Equiv.Perm.SameCycle π x y) : Equiv.Perm.SameCycle (π * Equiv.swap x y) x y
+Planar.not_sameCycle_mulSwap_of_sameCycle.{u_1} {α : Type u_1} [DecidableEq α] [Finite α] {π : Equiv.Perm α} {x y : α}
+  (hne : x ≠ y) (h : Equiv.Perm.SameCycle π x y) : ¬Equiv.Perm.SameCycle (π * Equiv.swap x y) x y
+Planar.cycleCount_mul_swap_of_sameCycle.{u_1} {α : Type u_1} [DecidableEq α] [Finite α] {π : Equiv.Perm α} {x y : α}
+  (hne : x ≠ y) (h : Equiv.Perm.SameCycle π x y) : Planar.cycleCount (π * Equiv.swap x y) = Planar.cycleCount π + 1
+Planar.cycleCount_mul_swap_of_not_sameCycle.{u_1} {α : Type u_1} [DecidableEq α] [Finite α] {π : Equiv.Perm α} {x y : α}
+  (h : ¬Equiv.Perm.SameCycle π x y) : Planar.cycleCount (π * Equiv.swap x y) + 1 = Planar.cycleCount π
+Planar.cycleCount_le_card.{u_1} {α : Type u_1} [Finite α] (π : Equiv.Perm α) : Planar.cycleCount π ≤ Nat.card α
+Planar.cycleCount_one.{u_1} {α : Type u_1} : Planar.cycleCount 1 = Nat.card α
+Planar.removeFromCycle_apply_self.{u_1} {α : Type u_1} [DecidableEq α] (π : Equiv.Perm α) (z : α) :
+  (Planar.removeFromCycle π z) z = z
+Planar.removeFromCycle_apply.{u_1} {α : Type u_1} [DecidableEq α] (π : Equiv.Perm α) {z u : α} (huz : u ≠ z) :
+  (Planar.removeFromCycle π z) u = if π u = z then π z else π u
+Planar.sameCycle_removeFromCycle.{u_1} {α : Type u_1} [DecidableEq α] {π : Equiv.Perm α} {z u v : α} (hu : u ≠ z)
+  (hv : v ≠ z) (h : Equiv.Perm.SameCycle π u v) : Equiv.Perm.SameCycle (Planar.removeFromCycle π z) u v
+Planar.removeFromCycle_eq_of_fixed.{u_1} {α : Type u_1} [DecidableEq α] {π : Equiv.Perm α} {z : α} (hz : π⁻¹ z = z) :
+  Planar.removeFromCycle π z = π
+Planar.sameCycle_inv_apply_self.{u_1} {α : Type u_1} (π : Equiv.Perm α) (z : α) : Equiv.Perm.SameCycle π (π⁻¹ z) z
+Planar.compSetoid_le.{u_1} {D : Type u_1} (r : Setoid D) {σ α : Equiv.Perm D} (hσ : ∀ (z : D), r z (σ z))
+  (hα : ∀ (z : D), r z (α z)) {a b : D} (h : (Planar.compSetoid σ α) a b) : r a b
+Planar.compSetoid_left.{u_1} {D : Type u_1} (σ α : Equiv.Perm D) (z : D) : (Planar.compSetoid σ α) z (σ z)
+Planar.compSetoid_right.{u_1} {D : Type u_1} (σ α : Equiv.Perm D) (z : D) : (Planar.compSetoid σ α) z (α z)
+Planar.compSetoid_of_sameCycle_left.{u_1} {D : Type u_1} {σ α : Equiv.Perm D} {a b : D}
+  (h : Equiv.Perm.SameCycle σ a b) : (Planar.compSetoid σ α) a b
+Planar.compSetoid_of_sameCycle_right.{u_1} {D : Type u_1} {σ α : Equiv.Perm D} {a b : D}
+  (h : Equiv.Perm.SameCycle α a b) : (Planar.compSetoid σ α) a b
+Planar.compSetoid_of_sameCycle_mul.{u_1} {D : Type u_1} {σ α : Equiv.Perm D} {a b : D}
+  (h : Equiv.Perm.SameCycle (σ * α) a b) : (Planar.compSetoid σ α) a b
+Planar.addPair_apply_of_mulSwap.{u_1} {D : Type u_1} [DecidableEq D] (s : Setoid D) (π : Equiv.Perm D) (x y : D)
+  (h : ∀ (z : D), s z ((π * Equiv.swap x y) z)) (z : D) : (Planar.addPairSetoid s x y) z (π z)
+Planar.rel_apply_of_mulSwap.{u_1} {D : Type u_1} [DecidableEq D] (s : Setoid D) (π : Equiv.Perm D) (x y : D)
+  (h : ∀ (z : D), s z ((π * Equiv.swap x y) z)) (hxy : s x y) (z : D) : s z (π z)
+Planar.eulerDefect_le_of_step.{u_1} {D : Type u_1} [DecidableEq D] [Finite D] {σ α σ' α' : Equiv.Perm D} {a b x y : D}
+  (hab : a ≠ b) (hc : Planar.cycleCount σ' + Planar.cycleCount α' = Planar.cycleCount σ + Planar.cycleCount α + 1)
+  (hφ : σ' * α' = σ * α * Equiv.swap a b)
+  (hK1 : ∀ (u v : D), (Planar.compSetoid σ α) u v → (Planar.addPairSetoid (Planar.compSetoid σ' α') x y) u v)
+  (hK2 : (Planar.compSetoid σ' α') a b → ∀ (u v : D), (Planar.compSetoid σ α) u v → (Planar.compSetoid σ' α') u v) :
+  Planar.eulerDefect σ' α' ≤ Planar.eulerDefect σ α
+Planar.eulerDefect_mul_swap_right.{u_1} {D : Type u_1} [DecidableEq D] [Finite D] {σ α : Equiv.Perm D} {x y : D}
+  (hne : x ≠ y) (h : Equiv.Perm.SameCycle α x y) : Planar.eulerDefect σ (α * Equiv.swap x y) ≤ Planar.eulerDefect σ α
+Planar.eulerDefect_mul_swap_left.{u_1} {D : Type u_1} [DecidableEq D] [Finite D] {σ α : Equiv.Perm D} {x y : D}
+  (hne : x ≠ y) (h : Equiv.Perm.SameCycle σ x y) : Planar.eulerDefect (σ * Equiv.swap x y) α ≤ Planar.eulerDefect σ α
+Planar.eulerDefect_removeFromCycle.{u_1} {D : Type u_1} [DecidableEq D] [Finite D] (σ α : Equiv.Perm D) (z : D) :
+  Planar.eulerDefect (Planar.removeFromCycle σ z) α ≤ Planar.eulerDefect σ α
+Planar.eulerDefect_merge.{u_1} {D : Type u_1} [DecidableEq D] [Finite D] {σ α : Equiv.Perm D} {x y : D} (hne : x ≠ y)
+  (hαx : α x = y) (hαy : α y = x) (h : ¬Equiv.Perm.SameCycle σ x y) :
+  Planar.eulerDefect (σ * Equiv.swap x y) (α * Equiv.swap x y) ≤ Planar.eulerDefect σ α
+Planar.eulerDefect_one_right.{u_1} {D : Type u_1} [Finite D] (σ : Equiv.Perm D) : Planar.eulerDefect σ 1 = 0
+Planar.eulerDefect_nonneg.{u_1} {D : Type u_1} [Finite D] (σ α : Equiv.Perm D) : 0 ≤ Planar.eulerDefect σ α
+Planar.sameCycle_permCongr_iff.{u_1, u_2} {D : Type u_1} {D' : Type u_2} (e : D ≃ D') (π : Equiv.Perm D) (a b : D) :
+  Equiv.Perm.SameCycle π a b ↔ Equiv.Perm.SameCycle ((Equiv.permCongr e) π) (e a) (e b)
+Planar.cycleCount_permCongr.{u_1, u_2} {D : Type u_1} {D' : Type u_2} (e : D ≃ D') (π : Equiv.Perm D) :
+  Planar.cycleCount ((Equiv.permCongr e) π) = Planar.cycleCount π
+Planar.compSetoid_permCongr_iff.{u_1, u_2} {D : Type u_1} {D' : Type u_2} (e : D ≃ D') (σ α : Equiv.Perm D) (a b : D) :
+  (Planar.compSetoid σ α) a b ↔ (Planar.compSetoid ((Equiv.permCongr e) σ) ((Equiv.permCongr e) α)) (e a) (e b)
+Planar.eulerDefect_permCongr.{u_1, u_2} {D : Type u_1} {D' : Type u_2} (e : D ≃ D') (σ α : Equiv.Perm D) :
+  Planar.eulerDefect ((Equiv.permCongr e) σ) ((Equiv.permCongr e) α) = Planar.eulerDefect σ α
+Planar.cycleCount_ofSubtype.{u_1} {D : Type u_1} (p : D → Prop) [DecidablePred p] [Finite D]
+  (π : Equiv.Perm (Subtype p)) :
+  Planar.cycleCount (Equiv.Perm.ofSubtype π) = Planar.cycleCount π + Nat.card { x // ¬p x }
+Planar.compSetoid_ofSubtype_iff.{u_1} {D : Type u_1} (p : D → Prop) [DecidablePred p] (σ α : Equiv.Perm (Subtype p))
+  (a b : Subtype p) :
+  (Planar.compSetoid σ α) a b ↔ (Planar.compSetoid (Equiv.Perm.ofSubtype σ) (Equiv.Perm.ofSubtype α)) ↑a ↑b
+Planar.compSetoid_ofSubtype_out.{u_1} {D : Type u_1} (p : D → Prop) [DecidablePred p] (σ α : Equiv.Perm (Subtype p))
+  (u v : D) (hu : ¬p u) (h : (Planar.compSetoid (Equiv.Perm.ofSubtype σ) (Equiv.Perm.ofSubtype α)) u v) : u = v
+Planar.eulerDefect_ofSubtype.{u_1} {D : Type u_1} (p : D → Prop) [DecidablePred p] [Finite D]
+  (σ α : Equiv.Perm (Subtype p)) :
+  Planar.eulerDefect (Equiv.Perm.ofSubtype σ) (Equiv.Perm.ofSubtype α) = Planar.eulerDefect σ α
+Planar.dartSymm_apply.{u_1} {V : Type u_1} (G : SimpleGraph V) (d : SimpleGraph.Dart G) :
+  (Planar.dartSymm G) d = SimpleGraph.Dart.symm d
+Planar.PlaneMap.facePerm_apply.{u_1} {V : Type u_1} {G : SimpleGraph V} (M : Planar.PlaneMap G)
+  (d : SimpleGraph.Dart G) : (Planar.PlaneMap.facePerm M) d = M.rot (SimpleGraph.Dart.symm d)
+Planar.sameCycle_dartSymm_iff.{u_1} {V : Type u_1} (G : SimpleGraph V) {d e : SimpleGraph.Dart G} :
+  Equiv.Perm.SameCycle (Planar.dartSymm G) d e ↔ e = d ∨ e = SimpleGraph.Dart.symm d
+Planar.card_edgeSet_eq_cycleCount.{u_1} {V : Type u_1} (G : SimpleGraph V) :
+  Nat.card ↑(SimpleGraph.edgeSet G) = Planar.cycleCount (Planar.dartSymm G)
+Planar.card_dart_eq_two_mul.{u_1} {V : Type u_1} (G : SimpleGraph V) [Finite V] :
+  Nat.card (SimpleGraph.Dart G) = 2 * Planar.cycleCount (Planar.dartSymm G)
+Planar.isPlanar_of_edgeless.{u_1} {V : Type u_1} (G : SimpleGraph V) [Finite V] (h : ∀ (u v : V), ¬G.Adj u v) :
+  Planar.IsPlanar G
+Planar.cliqueMinorFree_iff_not_isMinor.{u_1} {V : Type u_1} {G : SimpleGraph V} {k : ℕ} :
+  Planar.CliqueMinorFree G k ↔ ¬Planar.IsMinor ⊤ G
+Planar.MinorModel.eq_of_mem.{u_1, u_2} {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W}
+  (M : Planar.MinorModel G H) {w w' : W} {v : V} (hv : v ∈ M.branch w) (hv' : v ∈ M.branch w') : w = w'
+Planar.MinorModel.connSet.{u_1, u_2} {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W}
+  (M : Planar.MinorModel G H) (w : W) : Planar.ConnSet G ↑(M.branch w)
+Planar.MinorModel.finite_of_finite.{u_1, u_2} {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W}
+  (M : Planar.MinorModel G H) [Finite V] : Finite W
+Planar.MinorModel.SameBranch.symm.{u_1, u_2} {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W}
+  {M : Planar.MinorModel G H} {u v : V} (h : Planar.MinorModel.SameBranch M u v) : Planar.MinorModel.SameBranch M v u
+Planar.MinorModel.SameBranch.trans.{u_1, u_2} {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W}
+  {M : Planar.MinorModel G H} {u v x : V} (h : Planar.MinorModel.SameBranch M u v)
+  (h' : Planar.MinorModel.SameBranch M v x) : Planar.MinorModel.SameBranch M u x
+Planar.MinorModel.internal_symm.{u_1, u_2} {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W}
+  (M : Planar.MinorModel G H) {z : SimpleGraph.Dart G} :
+  Planar.MinorModel.Internal M (SimpleGraph.Dart.symm z) ↔ Planar.MinorModel.Internal M z
+Planar.MinorModel.exists_symm_choice.{u_1, u_2} {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W}
+  (M : Planar.MinorModel G H) :
+  ∃ cd,
+    (∀ (e : SimpleGraph.Dart H), (cd e).toProd.1 ∈ M.branch e.toProd.1) ∧
+      (∀ (e : SimpleGraph.Dart H), (cd e).toProd.2 ∈ M.branch e.toProd.2) ∧
+        ∀ (e : SimpleGraph.Dart H), cd (SimpleGraph.Dart.symm e) = SimpleGraph.Dart.symm (cd e)
+Planar.r_eq_of_sameCycle.{u_1} {V : Type u_1} {G : SimpleGraph V} {σ : Equiv.Perm (SimpleGraph.Dart G)} {r : V → V}
+  (hr : ∀ (z : SimpleGraph.Dart G), r (σ z).toProd.1 = r z.toProd.1) {a b : SimpleGraph.Dart G}
+  (h : Equiv.Perm.SameCycle σ a b) : r a.toProd.1 = r b.toProd.1
+Planar.removeFromCycle_preserves.{u_3, u_4} {D : Type u_3} {β : Type u_4} [DecidableEq D] (f : D → β) {π : Equiv.Perm D}
+  (hf : ∀ (u : D), f (π u) = f u) (z u : D) : f ((Planar.removeFromCycle π z) u) = f u
+Planar.removeFromCycle_fix.{u_3} {D : Type u_3} [DecidableEq D] {π : Equiv.Perm D} {z u : D} (hu : π u = u)
+  (huz : u ≠ z) : (Planar.removeFromCycle π z) u = u
+Planar.RedInv.finish.{u_1, u_2} {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W}
+  {M : Planar.MinorModel G H} {inK : SimpleGraph.Dart G → Prop} [DecidableEq V] {A : Finset (SimpleGraph.Dart G)}
+  {σ α σ₁ : Equiv.Perm (SimpleGraph.Dart G)} {r r' : V → V} (I : Planar.RedInv M inK A σ α r) {z : SimpleGraph.Dart G}
+  (hzA : z ∈ A) (hzK : ¬inK z) (hKsymm : ∀ (z : SimpleGraph.Dart G), inK z → inK (SimpleGraph.Dart.symm z))
+  (P1 : ∀ u ∉ A, σ₁ u = u) (P2 : ∀ (u : SimpleGraph.Dart G), r' (σ₁ u).toProd.1 = r' u.toProd.1)
+  (P3 :
+    ∀ u ∈ A,
+      ∀ v ∈ A,
+        u ≠ z →
+          u ≠ SimpleGraph.Dart.symm z →
+            v ≠ z → v ≠ SimpleGraph.Dart.symm z → r' u.toProd.1 = r' v.toProd.1 → Equiv.Perm.SameCycle σ₁ u v)
+  (P4 : ∀ (u v : V), r' u = r' v → Planar.MinorModel.SameBranch M u v)
+  (P5 :
+    ∀ (u : SimpleGraph.Dart G),
+      u ∉ A ∨ u = z ∨ u = SimpleGraph.Dart.symm z → Planar.MinorModel.Internal M u → r' u.toProd.1 = r' u.toProd.2) :
+  Planar.RedInv M inK (Finset.erase (Finset.erase A z) (SimpleGraph.Dart.symm z))
+    (Planar.removeFromCycle (Planar.removeFromCycle σ₁ z) (SimpleGraph.Dart.symm z))
+    (α * Equiv.swap z (SimpleGraph.Dart.symm z)) r'
+Planar.RedInv.step.{u_1, u_2} {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W}
+  {M : Planar.MinorModel G H} {inK : SimpleGraph.Dart G → Prop} [DecidableEq V] [Finite (SimpleGraph.Dart G)]
+  {A : Finset (SimpleGraph.Dart G)} {σ α : Equiv.Perm (SimpleGraph.Dart G)} {r : V → V}
+  (I : Planar.RedInv M inK A σ α r) {z : SimpleGraph.Dart G} (hzA : z ∈ A) (hzK : ¬inK z)
+  (hKsymm : ∀ (z : SimpleGraph.Dart G), inK z → inK (SimpleGraph.Dart.symm z)) :
+  ∃ σ' α' r',
+    Planar.RedInv M inK (Finset.erase (Finset.erase A z) (SimpleGraph.Dart.symm z)) σ' α' r' ∧
+      Planar.eulerDefect σ' α' ≤ Planar.eulerDefect σ α
+Planar.RedInv.reduce.{u_1, u_2} {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W}
+  {M : Planar.MinorModel G H} {inK : SimpleGraph.Dart G → Prop} [Finite (SimpleGraph.Dart G)]
+  (hKsymm : ∀ (z : SimpleGraph.Dart G), inK z → inK (SimpleGraph.Dart.symm z)) (n : ℕ) (A : Finset (SimpleGraph.Dart G))
+  (σ α : Equiv.Perm (SimpleGraph.Dart G)) (r : V → V) :
+  Finset.card A = n →
+    Planar.RedInv M inK A σ α r →
+      ∃ A' σ' α' r',
+        Planar.RedInv M inK A' σ' α' r' ∧ (∀ z ∈ A', inK z) ∧ Planar.eulerDefect σ' α' ≤ Planar.eulerDefect σ α
+Planar.isPlanar_of_minorModel.{u_1, u_2} {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W}
+  [Finite V] (hG : Planar.IsPlanar G) (M : Planar.MinorModel G H) : Planar.IsPlanar H
+Planar.isPlanar_of_iso.{u_1, u_2} {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W} [Finite V]
+  (hG : Planar.IsPlanar G) (e : H ≃g G) : Planar.IsPlanar H
+Planar.IsPlanar.of_isMinor.{u_1, u_2} {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W} [Finite V]
+  (hG : Planar.IsPlanar G) (h : Planar.IsMinor H G) : Planar.IsPlanar H
+Planar.le_natCard_of_list.{u_2} {D : Type u_2} [Finite D] {P : D → Prop} (l : List D) (hl : List.Nodup l)
+  (hP : ∀ x ∈ l, P x) : List.length l ≤ Nat.card { x // P x }
+Planar.card_neighbor_le_card_sameCycle.{u_1} {V : Type u_1} {G : SimpleGraph V} [Finite V]
+  {σ : Equiv.Perm (SimpleGraph.Dart G)} (hσ : Planar.IsRotationSystem G σ) (d : SimpleGraph.Dart G) :
+  Nat.card { u // G.Adj d.toProd.1 u } ≤ Nat.card { e // Equiv.Perm.SameCycle σ d e }
+Planar.facePerm_fst.{u_1} {V : Type u_1} {G : SimpleGraph V} {σ : Equiv.Perm (SimpleGraph.Dart G)}
+  (hσ : Planar.IsRotationSystem G σ) (d : SimpleGraph.Dart G) : ((σ * Planar.dartSymm G) d).toProd.1 = d.toProd.2
+Planar.face_ne_self.{u_1} {V : Type u_1} {G : SimpleGraph V} {σ : Equiv.Perm (SimpleGraph.Dart G)}
+  (hσ : Planar.IsRotationSystem G σ) (d : SimpleGraph.Dart G) : (σ * Planar.dartSymm G) d ≠ d
+Planar.face_face_ne_self.{u_1} {V : Type u_1} {G : SimpleGraph V} {σ : Equiv.Perm (SimpleGraph.Dart G)}
+  (hσ : Planar.IsRotationSystem G σ) [Finite V] (hdeg : ∀ (v : V), 2 ≤ Nat.card { u // G.Adj v u })
+  (d : SimpleGraph.Dart G) : (σ * Planar.dartSymm G) ((σ * Planar.dartSymm G) d) ≠ d
+Planar.three_le_card_face.{u_1} {V : Type u_1} {G : SimpleGraph V} {σ : Equiv.Perm (SimpleGraph.Dart G)}
+  (hσ : Planar.IsRotationSystem G σ) [Finite V] (hdeg : ∀ (v : V), 2 ≤ Nat.card { u // G.Adj v u })
+  (d : SimpleGraph.Dart G) : 3 ≤ Nat.card { e // Equiv.Perm.SameCycle (σ * Planar.dartSymm G) d e }
+Planar.four_le_card_face.{u_1} {V : Type u_1} {G : SimpleGraph V} {σ : Equiv.Perm (SimpleGraph.Dart G)}
+  (hσ : Planar.IsRotationSystem G σ) [Finite V] (hdeg : ∀ (v : V), 2 ≤ Nat.card { u // G.Adj v u }) (side : V → Bool)
+  (hside : ∀ (u v : V), G.Adj u v → side u ≠ side v) (d : SimpleGraph.Dart G) :
+  4 ≤ Nat.card { e // Equiv.Perm.SameCycle (σ * Planar.dartSymm G) d e }
+Planar.one_le_numComponents.{u_2} {D : Type u_2} [Finite D] [Nonempty D] (σ α : Equiv.Perm D) :
+  1 ≤ Planar.numComponents σ α
+Planar.cycleCount_eq_card_nonisolated.{u_1} {V : Type u_1} {G : SimpleGraph V} {σ : Equiv.Perm (SimpleGraph.Dart G)}
+  (hσ : Planar.IsRotationSystem G σ) : Planar.cycleCount σ = Nat.card { v // ∃ u, G.Adj v u }
+Planar.numComponents_le_one_of_connected.{u_1} {V : Type u_1} {G : SimpleGraph V} [Finite V]
+  {σ : Equiv.Perm (SimpleGraph.Dart G)} (hσ : Planar.IsRotationSystem G σ) (hG : SimpleGraph.Connected G) :
+  Planar.numComponents σ (Planar.dartSymm G) ≤ 1
+Planar.card_le_mul_numClasses.{u_2} {α : Type u_2} [Finite α] (s : Setoid α) (k : ℕ)
+  (hk : ∀ (a : α), Nat.card { b // s a b } ≤ k) : Nat.card α ≤ k * Planar.numClasses s
+Planar.card_sameCycle_le.{u_2} {α : Type u_2} [Finite α] (π : Equiv.Perm α) (k : ℕ) (hk0 : 0 < k)
+  (hk : ∀ (a : α), (π ^ k) a = a) (a : α) : Nat.card { b // Equiv.Perm.SameCycle π a b } ≤ k
+Planar.k4next_ne (a b : Fin 4) : a ≠ b → a ≠ Planar.k4next a b
+Planar.k4rotFun_bijective : Function.Bijective Planar.k4rotFun
+Planar.k4rot_apply (d : SimpleGraph.Dart ⊤) : Planar.k4rot d = Planar.k4rotFun d
+Planar.k4rot_sameTail (d e : SimpleGraph.Dart ⊤) :
+  d.toProd.1 = e.toProd.1 → e = d ∨ e = Planar.k4rotFun d ∨ e = Planar.k4rotFun (Planar.k4rotFun d)
+Planar.k4face_cube (d : SimpleGraph.Dart ⊤) :
+  Planar.k4rotFun
+      (SimpleGraph.Dart.symm (Planar.k4rotFun (SimpleGraph.Dart.symm (Planar.k4rotFun (SimpleGraph.Dart.symm d))))) =
+    d
+Planar.isRotationSystem_k4rot : Planar.IsRotationSystem ⊤ Planar.k4rot
+Planar.isPlanar_K4 : Planar.IsPlanar ⊤
